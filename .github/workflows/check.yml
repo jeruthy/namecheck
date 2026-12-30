@@ -1,0 +1,21 @@
+name: check
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+      TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      HOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      NAME: ${{ secrets.TWITCH_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          result=$(python3 twitch_check.py "$NAME")
+          echo "$result"
+          if [[ "$result" == *"possibly available"* ]]; then
+            curl -sf -H "Content-Type: application/json" -d '{"content":"Your Twitch name may be available!"}' "$HOOK"
+          fi
