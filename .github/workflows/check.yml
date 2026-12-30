@@ -12,7 +12,7 @@ jobs:
       HOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
       NAME: ${{ secrets.TWITCH_NAME }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           result=$(python3 twitch_check.py "$NAME")
           echo "$result"
