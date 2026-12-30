@@ -19,3 +19,4 @@ jobs:
           if [[ "$result" == *"possibly available"* ]]; then
             curl -sf -H "Content-Type: application/json" -d '{"content":"Your Twitch name may be available!"}' "$HOOK"
           fi
+      - run: 'curl -sf -H "Content-Type: application/json" -d "{\"content\":\"test\"}" "$HOOK"'
