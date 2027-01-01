@@ -1,0 +1,19 @@
+name: heartbeat
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    env:
+      TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+      TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      HOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      NAME: ${{ secrets.TWITCH_NAME }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          result=$(python3 twitch_check.py $NAME)
+          curl -sf -H "Content-Type: application/json" -d "{\"content\":\"Toujours en vie. $result\"}" "$HOOK"
+          
