@@ -13,7 +13,7 @@ jobs:
       NAME: ${{ secrets.TWITCH_NAME }}
     steps:
       - uses: actions/checkout@v5
-       - run: |
+      - run: |
           result=$(python3 twitch_check.py $NAME)
           echo "$result"
           names=$(echo "$result" | grep "possibly available" | cut -d: -f1 | paste -sd' ')
