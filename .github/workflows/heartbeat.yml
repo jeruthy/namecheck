@@ -15,5 +15,6 @@ jobs:
       - uses: actions/checkout@v5
       - run: |
           result=$(python3 twitch_check.py $NAME)
-          curl -sf -H "Content-Type: application/json" -d "{\"content\":\"Toujours en vie. $result\"}" "$HOOK"
-          
+          echo "$result"
+          jq -n --arg c "Toujours en vie. $result" '{content:$c}' |
+            curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$HOOK"
