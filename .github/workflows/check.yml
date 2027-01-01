@@ -13,9 +13,10 @@ jobs:
       NAME: ${{ secrets.TWITCH_NAME }}
     steps:
       - uses: actions/checkout@v5
-      - run: |
-          result=$(python3 twitch_check.py "$NAME")
+       - run: |
+          result=$(python3 twitch_check.py $NAME)
           echo "$result"
-          if [[ "$result" == *"possibly available"* ]]; then
-            curl -sf -H "Content-Type: application/json" -d '{"content":"Your Twitch name may be available!"}' "$HOOK"
+          names=$(echo "$result" | grep "possibly available" | cut -d: -f1 | paste -sd' ')
+          if [[ -n "$names" ]]; then
+            curl -sf -H "Content-Type: application/json" -d "{\"content\":\"Pseudo(s) peut-être libre(s) : $names\"}" "$HOOK"
           fi
